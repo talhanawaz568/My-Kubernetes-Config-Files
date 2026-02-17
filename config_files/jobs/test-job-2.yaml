@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dice-job
+  namespace: default
+
+spec:
+  template:
+    spec:
+      containers:
+      - name: dice-job
+        image: kodekloud/throw-dice
+      restartPolicy: Never
+  backoffLimit: 30
+  completions: 5
+  parallelism: 3

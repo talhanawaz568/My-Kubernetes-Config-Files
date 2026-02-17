@@ -1,0 +1,12 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: corrected-wrong-pod
+  labels:
+    app: frontend
+    version: development
+spec:
+  containers:
+  - name: beta
+    image: nginx

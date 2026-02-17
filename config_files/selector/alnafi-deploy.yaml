@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: alnafi
+  name: alnafi
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: alnafi
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: alnafi
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        resources: {}
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: platform
+                operator: Exists
+status: {}

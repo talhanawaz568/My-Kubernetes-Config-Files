@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: alnafi
+  name: alnafi
+spec:
+  containers:
+  - image: nginx
+    name: alnafi
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

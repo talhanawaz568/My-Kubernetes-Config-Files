@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: test-pod
+    tier: database
+  name: test-pod
+spec:
+  containers:
+  - image: redis:latest
+    name: test-pod-container
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
